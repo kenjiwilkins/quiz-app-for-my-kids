@@ -1023,5 +1023,90 @@
     "author": "Wikipedia",
     "license": "Wikipedia / Wikimedia Commons の各ファイルのライセンス",
     "sourceUrl": "https://ja.wikipedia.org/"
+  },
+  "おすし/default.webp": {
+    "author": "いらすとや",
+    "license": "いらすとや 利用規約",
+    "sourceUrl": "https://www.irasutoya.com/"
+  },
+  "おすし/あかがい.webp": {
+    "author": "アプリ作者（自分で撮影）",
+    "license": "All rights reserved",
+    "sourceUrl": ""
+  },
+  "おすし/あじ.webp": {
+    "author": "RuinDig/Yuki Uchida",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tachiguizushi-Aburi-Hyakkan-Kaihinmakuhari_064.jpg"
+  },
+  "おすし/いか.webp": {
+    "author": "アプリ作者（自分で撮影）",
+    "license": "All rights reserved",
+    "sourceUrl": ""
+  },
+  "おすし/いなりずし.webp": {
+    "author": "Mc681",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inari_zushi_in_201902_001.jpg"
+  },
+  "おすし/うに.webp": {
+    "author": "アプリ作者（自分で撮影）",
+    "license": "All rights reserved",
+    "sourceUrl": ""
+  },
+  "おすし/えび.webp": {
+    "author": "アプリ作者（自分で撮影）",
+    "license": "All rights reserved",
+    "sourceUrl": ""
+  },
+  "おすし/かっぱまき.webp": {
+    "author": "Mike Peel (www.mikepeel.net)",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:At_Kyoto_2024_189.jpg"
+  },
+  "おすし/かんぴょうまき.webp": {
+    "author": "アプリ作者（自分で撮影）",
+    "license": "All rights reserved",
+    "sourceUrl": ""
+  },
+  "おすし/こはだ.webp": {
+    "author": "アプリ作者（自分で撮影）",
+    "license": "All rights reserved",
+    "sourceUrl": ""
+  },
+  "おすし/たこ.webp": {
+    "author": "Ocdp",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaiten-zushi_003.jpg"
+  },
+  "おすし/たまご.webp": {
+    "author": "Tim Reckmann",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nigiri_Sushi_(26505096851).jpg"
+  },
+  "おすし/とろ.webp": {
+    "author": "アプリ作者（自分で撮影）",
+    "license": "All rights reserved",
+    "sourceUrl": ""
+  },
+  "おすし/とろたく.webp": {
+    "author": "アプリ作者（自分で撮影）",
+    "license": "All rights reserved",
+    "sourceUrl": ""
+  },
+  "おすし/ねぎとろ.webp": {
+    "author": "アプリ作者（自分で撮影）",
+    "license": "All rights reserved",
+    "sourceUrl": ""
+  },
+  "おすし/ほたて.webp": {
+    "author": "Arashiyama",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hotate_gai.jpg"
+  },
+  "おすし/まぐろ.webp": {
+    "author": "アプリ作者（自分で撮影）",
+    "license": "All rights reserved",
+    "sourceUrl": ""
   }
 }
