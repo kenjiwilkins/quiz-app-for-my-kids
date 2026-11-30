@@ -12,9 +12,9 @@ type Props = {
 const ART: Record<Mode, ReactNode> = {
   nanikana: (
     <svg viewBox="0 0 200 100" aria-hidden="true">
-      <rect x="56" y="14" width="80" height="80" fill="var(--shape-red)" />
-      <circle cx="100" cy="46" r="42" fill="var(--shape-blue)" />
-      <text x="100" y="68" textAnchor="middle" fontSize="62" fontWeight="900" fill="#ffffff">
+      <rect x="56" y="6" width="88" height="88" fill="var(--shape-red)" />
+      <circle cx="100" cy="50" r="34" fill="var(--shape-blue)" />
+      <text x="100" y="69" textAnchor="middle" fontSize="48" fontWeight="900" fill="#ffffff">
         ?
       </text>
     </svg>
