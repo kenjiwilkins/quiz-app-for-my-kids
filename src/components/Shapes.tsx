@@ -14,6 +14,28 @@ export function HouseIcon({ size = 28 }: IconProps) {
   )
 }
 
+/** えらぶ: ならんだカード */
+export function GridIcon({ size = 28 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden="true">
+      <rect x="2" y="2" width="11" height="11" fill="var(--shape-red)" />
+      <rect x="15" y="2" width="11" height="11" fill="var(--shape-blue)" />
+      <rect x="2" y="15" width="11" height="11" fill="var(--shape-yellow)" />
+      <rect x="15" y="15" width="11" height="11" fill="currentColor" />
+    </svg>
+  )
+}
+
+/** きく: スピーカー */
+export function SpeakerIcon({ size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+      <polygon points="2,11 8,11 16,4 16,28 8,21 2,21" fill="currentColor" />
+      <path d="M20 11a7 7 0 0 1 0 10M24 6a14 14 0 0 1 0 20" fill="none" stroke="currentColor" strokeWidth="3" />
+    </svg>
+  )
+}
+
 /** つぎへ: 右向きの三角 */
 export function NextIcon({ size = 32 }: IconProps) {
   return (

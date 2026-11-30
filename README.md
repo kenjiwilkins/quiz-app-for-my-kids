@@ -1,8 +1,11 @@
 # なにかな?クイズ
 
-3歳くらいの子ども向けの、画像あてクイズ Web アプリです。
-ジャンル（くだもの・どうぶつ など）を選ぶと、そのジャンルの画像がシャッフルされて1枚ずつ出てきます。
-画像をタップすると答えが大きく表示され、読み上げられます。
+3歳くらいの子ども向けの、画像あてクイズ Web アプリです。最初の画面でクイズの種類を選び、次にジャンル（くだもの・どうぶつ など）を選びます。
+
+- **なにかな?** … 画像がシャッフルされて1枚ずつ出てきます。タップすると答えが大きく表示され、読み上げられます
+- **どっちだ?** … 「スイカ は どっちだ?」と読み上げ、2枚の絵から選びます（1回は最大10問）。まちがえたら「ざんねん」、正解を押すまで同じ問題が続きます
+
+問題のデータは2つのクイズで共通です。ジャンルに答えが2つ以上あれば、自動で「どっちだ?」にも出ます。「どっちだ?」のまちがいの選択肢は同じジャンルからランダムに選びます（似たもの・同じ音のものも区別せずに出します）。文字のジャンルは、形を見くらべるだけで解けないように、正解するまで音だけで出題します。
 
 - Vite + React + TypeScript、CSS Modules
 - バックエンド・ログイン・外部通信・分析ツールはありません
@@ -127,6 +130,7 @@ src/assets/quiz/しんかんせん/100系.wav   → 「100系」の問題で鳴�
 src/assets/quiz/ひらがな/あ.wav          → text.json の「あ」で鳴らす（read ではなく文字そのものの名前）
 src/assets/quiz/いろ/あか.wav            → colors.json の「あか」で鳴らす
 src/assets/voice/おしまい.wav            → おしまい画面で鳴らす
+src/assets/voice/はどっちだ.wav          → 「どっちだ?」で名前のあとに続けて鳴らす（ほかに せいかい / ざんねん）
 ```
 
 - ファイル名（拡張子を除く）を、そのジャンルの答えと同じにしてください。一致しないと `audio:check` が失敗します
@@ -157,7 +161,7 @@ pnpm voice:generate --only 常磐線 --force    # 決めた問題だけ作り直
 
   - `'` を含まない値は、ふつうの文として読ませます（カタカナで読みを決める）
   - `'` を含む値は、アクセントつきのカナ表記です。`'` の直前の音が高く、そこから下がります。`/` でアクセント句を区切り、長音は `ー` ではなく母音で書きます（例: `ジョオバンセン'`）。`--dry-run` に出るカナ表記を写して直すと楽です
-  - 「おしまい」は `src/assets/voice/voice.json` に書きます
+  - 「おしまい」「はどっちだ」など問題以外の言葉は `src/assets/voice/voice.json` に書きます
   - `voice.json` のキーが答えと一致しないと `audio:check` が失敗します
 
 - VOICEVOX の声を使うときは、利用規約に従ってクレジット（例: `VOICEVOX:ずんだもん`）を表記してください。クレジット画面の表記は `src/lib/credits.ts` の `voiceCredits` に書きます（別の声を使ったら追加する）
@@ -166,7 +170,7 @@ pnpm voice:generate --only 常磐線 --force    # 決めた問題だけ作り直
 
 Wikipedia / Wikimedia Commons の画像には、ライセンス（CC BY-SA など）にもとづく表示義務があります。
 `src/assets/quiz/credits.json` に、画像ごとの作者・ライセンス・出典 URL を書いてください。
-ジャンル選択画面の下の「がぞうについて」から、保護者向けのクレジット一覧で確認できます。
+最初の画面の下の「がぞうについて」から、保護者向けのクレジット一覧で確認できます。
 
 ```json
 {
@@ -201,18 +205,24 @@ Vercel にリポジトリをつなぐだけで、自動で `pnpm build` され `
 src/
 ├─ App.tsx                 画面の切り替え（ルーティングライブラリは使わない）
 ├─ components/
+│   ├─ Home.tsx            最初の画面（クイズの種類を選ぶ）
 │   ├─ GenreSelect.tsx     ジャンル選択画面
-│   ├─ Quiz.tsx            クイズ画面
+│   ├─ NanikanaQuiz.tsx    「なにかな?」のクイズ画面
+│   ├─ DotchiQuiz.tsx      「どっちだ?」のクイズ画面
+│   ├─ Picture.tsx         問題の絵（画像・色・文字）。両方のクイズで使う
+│   ├─ Progress.tsx        何問目かの表示
 │   ├─ Result.tsx          おしまい画面
 │   ├─ Credits.tsx         画像クレジット一覧（保護者向け）
 │   ├─ ColorShape.tsx      色の問題の図形とカード
-│   ├─ Button.tsx / HomeButton.tsx / Shapes.tsx
+│   ├─ Button.tsx / HomeButton.tsx / SelectButton.tsx / Shapes.tsx
 ├─ lib/
 │   ├─ loadAssets.ts       画像・colors.json・text.json の自動収集
+│   ├─ modes.ts            クイズの種類
+│   ├─ dotchi.ts           「どっちだ?」の2択を作る（純粋関数）
 │   ├─ colors.ts           ジャンルの色と図形の順番
 │   ├─ shuffle.ts          Fisher-Yates シャッフル（純粋関数）
 │   ├─ credits.ts          クレジットの照合と開発時の警告
-│   ├─ speak.ts            読み上げ（Web Speech API、非対応なら何もしない）
+│   ├─ speak.ts            読み上げ（音声ファイル / Web Speech API、続け再生）
 │   └─ preload.ts          次の画像の先読み
 ├─ styles/global.css       デザイントークンと共通スタイル
 └─ assets/quiz/            クイズ画像・colors.json・text.json と credits.json

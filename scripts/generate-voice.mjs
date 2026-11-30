@@ -13,7 +13,7 @@
 //   - ' を含む値: AquesTalk 風のカナ表記としてそのまま使う（' の直前の音が高く、その次から下がる。
 //     / でアクセント句を区切る。長音は ー ではなく母音で書く 例: ジョオバンセン'）
 //   --dry-run で表示されるカナ表記をコピーして直すと楽
-// 問題以外の言葉（おしまい）は src/assets/voice/voice.json に書く
+// 問題以外の言葉（おしまい など）は src/assets/voice/voice.json に書く
 import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'

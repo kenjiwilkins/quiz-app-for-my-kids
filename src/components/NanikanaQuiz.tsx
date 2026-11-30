@@ -5,10 +5,11 @@ import { preloadImage } from '../lib/preload'
 import { shuffle } from '../lib/shuffle'
 import { preloadAudio, speak, stopSpeaking } from '../lib/speak'
 import { Button } from './Button'
-import { ColorShape } from './ColorShape'
-import { HomeButton } from './HomeButton'
-import styles from './Quiz.module.css'
+import styles from './NanikanaQuiz.module.css'
+import { Picture } from './Picture'
+import { Progress } from './Progress'
 import { Result } from './Result'
+import { SelectButton } from './SelectButton'
 import { NextIcon } from './Shapes'
 
 type Props = {
@@ -16,10 +17,12 @@ type Props = {
   /** 画像の後ろの色ブロックの色（ジャンルカードの図形と同じ色） */
   color: string
   onHome: () => void
+  /** ジャンル選択に戻る */
+  onSelect: () => void
   onRetry: () => void
 }
 
-export function Quiz({ genre, color, onHome, onRetry }: Props) {
+export function NanikanaQuiz({ genre, color, onHome, onSelect, onRetry }: Props) {
   // マウントのたびに1回だけシャッフルする（もういっかい は key を変えて作り直す）。
   // pick があるジャンル（ひらがな など）は、シャッフルした先頭から pick 個だけ出す
   const [deck] = useState(() => shuffle(genre.items).slice(0, genre.pick ?? genre.items.length))
@@ -40,7 +43,7 @@ export function Quiz({ genre, color, onHome, onRetry }: Props) {
   useEffect(() => stopSpeaking, [])
 
   if (!current) {
-    return <Result onRetry={onRetry} onHome={onHome} />
+    return <Result onRetry={onRetry} onSelect={onSelect} onHome={onHome} />
   }
 
   const say = () => speak(spokenText(current), { lang: spokenLang(current), audio: current.audio })
@@ -59,51 +62,19 @@ export function Quiz({ genre, color, onHome, onRetry }: Props) {
   return (
     <main className={styles.screen}>
       <div className={styles.top}>
-        <HomeButton onClick={onHome} />
-        <ol className={styles.progress} aria-label={`${deck.length}もん ちゅう ${index + 1}もんめ`}>
-          {deck.map((item, i) => (
-            <li
-              key={item.id}
-              className={[styles.dot, i < index ? styles.dotDone : '', i === index ? styles.dotCurrent : ''].join(' ')}
-            />
-          ))}
-        </ol>
+        <SelectButton onClick={onSelect} />
+        <Progress ids={deck.map((item) => item.id)} index={index} />
       </div>
 
-      <button
-        type="button"
-        className={[
-          styles.picture,
-          current.kind === 'color' ? styles.pictureColor : '',
-          current.kind === 'text' ? styles.pictureText : '',
-        ].join(' ')}
+      <Picture
+        item={current}
+        shape={shapeAt(index)}
+        color={color}
         // 色ブロックは問題ごとに 右下 / 左下 と向きを入れ替える
-        style={{ '--block': color, '--dir': index % 2 === 0 ? 1 : -1 } as CSSProperties}
+        dir={index % 2 === 0 ? 1 : -1}
         onClick={reveal}
         aria-label={revealed ? `こたえは ${current.answer}。もういちど きく` : 'こたえを みる'}
-      >
-        {current.kind === 'image' && <img key={current.id} src={current.src} alt="" draggable={false} />}
-        {current.kind === 'color' && (
-          // 色の問題: 画像の代わりに、その色で塗った図形を出す（形は問題ごとに 四角→円→三角）
-          <ColorShape
-            key={current.id}
-            hex={current.hex}
-            shape={shapeAt(index)}
-            stroke="var(--bh-ink)"
-            className={styles.swatch}
-          />
-        )}
-        {current.kind === 'text' && (
-          // 文字の問題: 文字をそのまま大きく出す。読みは答えを出したときに読み上げる
-          <span
-            key={current.id}
-            className={styles.moji}
-            style={{ '--len': [...current.answer].length } as CSSProperties}
-          >
-            {current.answer}
-          </span>
-        )}
-      </button>
+      />
 
       <div className={styles.answerArea} aria-live="polite">
         {revealed ? (

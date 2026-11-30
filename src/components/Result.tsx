@@ -4,14 +4,16 @@ import { speak, stopSpeaking } from '../lib/speak'
 import { Button } from './Button'
 import { HomeButton } from './HomeButton'
 import styles from './Result.module.css'
-import { HouseIcon, RetryIcon } from './Shapes'
+import { GridIcon, RetryIcon } from './Shapes'
 
 type Props = {
   onRetry: () => void
+  /** ジャンル選択に戻る */
+  onSelect: () => void
   onHome: () => void
 }
 
-export function Result({ onRetry, onHome }: Props) {
+export function Result({ onRetry, onSelect, onHome }: Props) {
   // おしまい画面が出たら読み上げる。画面を離れたら止める
   useEffect(() => {
     speak('おしまい', { audio: phraseAudio('おしまい') })
@@ -41,9 +43,9 @@ export function Result({ onRetry, onHome }: Props) {
           <RetryIcon />
           もういっかい
         </Button>
-        <Button block onClick={onHome}>
-          <HouseIcon size={36} />
-          おうちへ
+        <Button block onClick={onSelect}>
+          <GridIcon size={36} />
+          えらぶ
         </Button>
       </div>
     </main>

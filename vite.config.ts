@@ -25,8 +25,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // クイズ画像もすべてオフラインで使えるようにプリキャッシュする
-        globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,webp,json}'],
+        // クイズ画像と読み上げ音声もすべてオフラインで使えるようにプリキャッシュする
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,webp,json,m4a}'],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
       },
     }),

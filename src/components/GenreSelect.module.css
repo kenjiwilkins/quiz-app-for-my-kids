@@ -122,21 +122,3 @@
 .empty code {
   font-size: 0.95em;
 }
-
-.footer {
-  margin-top: auto;
-  display: flex;
-  justify-content: center;
-  padding-top: var(--sp-5);
-}
-
-.creditsLink {
-  background: none;
-  border: none;
-  padding: var(--sp-2);
-  font-size: 14px;
-  color: var(--fg-muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}

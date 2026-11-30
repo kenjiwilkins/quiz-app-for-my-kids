@@ -32,7 +32,7 @@ export async function listAudioFiles() {
 }
 
 /** 問題以外で読む言葉（src/assets/voice/<言葉>.m4a）。アプリで使う言葉を増やしたらここにも足す */
-export const PHRASES = ['おしまい']
+export const PHRASES = ['おしまい', 'はどっちだ', 'せいかい', 'ざんねん']
 
 const readJson = async (file) => {
   try {

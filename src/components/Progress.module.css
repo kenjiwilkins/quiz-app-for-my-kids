@@ -1,0 +1,24 @@
+.progress {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border: var(--bw-1) solid var(--border);
+}
+
+.dotDone {
+  background: var(--fg);
+}
+
+.dotCurrent {
+  background: var(--accent);
+}

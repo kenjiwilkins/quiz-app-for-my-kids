@@ -31,34 +31,64 @@ type SpeakOptions = {
   audio?: string
 }
 
+/** 続けて読み上げるときの1つぶん */
+export type SpeechPart = SpeakOptions & { text: string }
+
 /** speak / stopSpeaking のたびに増やす。古い再生（読み込み待ちのものなど）を鳴らさないために使う */
 let generation = 0
+
+/** Web Speech API で読んでいるもの。参照を残さないと、途中で回収されて onend が来ないブラウザがある */
+const speaking = new Set<SpeechSynthesisUtterance>()
 
 /**
  * 読み上げる。audio があればその音声ファイルを鳴らし、なければ（または鳴らせなければ）Web Speech API で読む。
  * 非対応の環境では何もしない。
  */
-export function speak(text: string, { lang = 'ja-JP', audio }: SpeakOptions = {}): void {
+export function speak(text: string, options: SpeakOptions = {}): void {
+  speakSequence([{ text, ...options }])
+}
+
+/** いくつかの言葉を、前のものが終わってから順に読み上げる。途中で speak / stopSpeaking が呼ばれたら残りは読まない */
+export function speakSequence(parts: readonly SpeechPart[]): void {
   stopSpeaking()
-  const current = generation
-  if (!audio) {
-    speakWithSynth(text, lang)
-    return
-  }
-  // playClip の最初の await までは同期で動くので、タップの中で AudioContext を起こせる
-  playClip(audio, current).catch((error: unknown) => {
-    if (current === generation) speakWithSynth(text, lang)
-    if (import.meta.env.DEV) {
-      // 開発中だけ、音声ファイルを鳴らせずに Web Speech API に切り替えた理由を出す
-      let name = audio
+  // 最初の await までは同期で動くので、タップの中で AudioContext や読み上げを始められる
+  void playParts(parts, generation)
+}
+
+async function playParts(parts: readonly SpeechPart[], current: number): Promise<void> {
+  for (const { text, lang = 'ja-JP', audio } of parts) {
+    if (audio) {
       try {
-        name = decodeURI(audio)
-      } catch {
-        // そのまま出す
+        await playClip(audio, current)
+      } catch (error) {
+        if (current !== generation) return
+        warnFallback(audio, error)
+        await speakWithSynth(text, lang)
       }
-      console.warn(`[speak] 音声ファイルを鳴らせないので Web Speech API で読み上げます: ${name}`, error)
+    } else {
+      await speakWithSynth(text, lang)
     }
-  })
+    if (current !== generation) return
+  }
+}
+
+/** 開発中だけ、音声ファイルを鳴らせずに Web Speech API に切り替えた理由を出す */
+function warnFallback(audio: string, error: unknown): void {
+  if (!import.meta.env.DEV) return
+  let name = audio
+  try {
+    name = decodeURI(audio)
+  } catch {
+    // そのまま出す
+  }
+  console.warn(`[speak] 音声ファイルを鳴らせないので Web Speech API で読み上げます: ${name}`, error)
+}
+
+/** タップの中で呼び、このあと自動で鳴らす音声（どっちだ の問題文）を鳴らせるようにしておく */
+export function unlockAudio(): void {
+  getContext()
+    ?.resume()
+    .catch(() => {})
 }
 
 /** 読み上げを止める。非対応の環境では何もしない。 */
@@ -82,21 +112,35 @@ export function preloadAudio(url: string | undefined): void {
   if (url) fetchBytes(url).catch(() => {})
 }
 
-function speakWithSynth(text: string, lang: string): void {
-  try {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
-    const synth = window.speechSynthesis
-    synth.cancel()
-    const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = lang
-    utterance.rate = 0.85
-    utterance.pitch = 1.1
-    const voice = pickVoice(synth, lang)
-    if (voice) utterance.voice = voice
-    synth.speak(utterance)
-  } catch {
-    // 読み上げは おまけ機能なので、失敗しても無視する
-  }
+/** 読み終わり（または失敗・中断）を待てるように Promise を返す */
+function speakWithSynth(text: string, lang: string): Promise<void> {
+  return new Promise((resolve) => {
+    try {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return resolve()
+      const synth = window.speechSynthesis
+      synth.cancel()
+      const utterance = new SpeechSynthesisUtterance(text)
+      utterance.lang = lang
+      utterance.rate = 0.85
+      utterance.pitch = 1.1
+      const voice = pickVoice(synth, lang)
+      if (voice) utterance.voice = voice
+      const done = () => {
+        clearTimeout(timer)
+        speaking.delete(utterance)
+        resolve()
+      }
+      // 終わりの知らせが来ない環境でも、続きを読めるようにする
+      const timer = setTimeout(done, 3000 + text.length * 400)
+      utterance.onend = done
+      utterance.onerror = done
+      speaking.add(utterance)
+      synth.speak(utterance)
+    } catch {
+      // 読み上げは おまけ機能なので、失敗しても無視する
+      resolve()
+    }
+  })
 }
 
 // ---- 音声ファイルの再生 ----
@@ -151,6 +195,7 @@ function loadBuffer(ctx: AudioContext, url: string): Promise<AudioBuffer> {
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
+/** 音声ファイルを鳴らす。鳴り終わる（または止められる）と解決する */
 async function playClip(url: string, current: number): Promise<void> {
   const ctx = getContext()
   if (!ctx) throw new Error('Web Audio API に対応していません')
@@ -164,9 +209,13 @@ async function playClip(url: string, current: number): Promise<void> {
   const source = ctx.createBufferSource()
   source.buffer = buffer
   source.connect(ctx.destination)
-  source.onended = () => {
-    if (playing === source) playing = null
-  }
+  const ended = new Promise<void>((resolve) => {
+    source.onended = () => {
+      if (playing === source) playing = null
+      resolve()
+    }
+  })
   source.start()
   playing = source
+  await ended
 }

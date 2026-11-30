@@ -1,20 +1,23 @@
 import type { Genre } from '../lib/loadAssets'
 import { ColorCover } from './ColorShape'
 import styles from './GenreSelect.module.css'
-import { LogoMark, ShapeMark } from './Shapes'
+import { HomeButton } from './HomeButton'
+import { ShapeMark } from './Shapes'
 
 type Props = {
+  /** クイズの名前（なにかな? / どっちだ?） */
+  title: string
   genres: Genre[]
   onSelect: (genre: Genre) => void
-  onShowCredits: () => void
+  onHome: () => void
 }
 
-export function GenreSelect({ genres, onSelect, onShowCredits }: Props) {
+export function GenreSelect({ title, genres, onSelect, onHome }: Props) {
   return (
     <main className={styles.screen}>
       <header className={styles.header}>
-        <LogoMark size={44} />
-        <h1 className={styles.title}>なにかな?</h1>
+        <HomeButton onClick={onHome} />
+        <h1 className={styles.title}>{title}</h1>
       </header>
 
       {genres.length === 0 ? (
@@ -47,12 +50,6 @@ export function GenreSelect({ genres, onSelect, onShowCredits }: Props) {
           ))}
         </ul>
       )}
-
-      <footer className={styles.footer}>
-        <button type="button" className={styles.creditsLink} onClick={onShowCredits}>
-          がぞうについて
-        </button>
-      </footer>
     </main>
   )
 }
