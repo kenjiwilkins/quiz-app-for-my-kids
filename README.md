@@ -96,6 +96,28 @@ src/assets/quiz/いろ/colors.json
 - 色の問題はクレジット一覧には載りません。`images:check` / `images:optimize` の対象にもなりません
 - 3歳の子が迷いやすい組み合わせ（オレンジとちゃいろ、むらさきとあお など）は、慣れてから足すのがおすすめです
 
+## かたちのクイズ（画像なし）
+
+かたちの問題も画像を置かずに、ジャンルのフォルダに `shapes.json` を置いて図形の名前で書きます。
+
+```
+src/assets/quiz/かたち/shapes.json
+```
+
+```json
+{
+  "まる": "circle",
+  "さんかく": "triangle",
+  "ほし": "star"
+}
+```
+
+- **キーがそのまま答え**になり、表示と読み上げに使われます
+- 使える図形: `square` `circle` `triangle` `rectangle` `diamond` `trapezoid` `pentagon` `hexagon` `ellipse` `semicircle` `star` `heart`（`src/lib/shapes.ts`。多角形は六角形まで）。書き間違いがあると、開発サーバーのブラウザのコンソールに警告が出て、その図形は出題されません
+- 図形の色は問題ごとに 赤→青→黄 と変わります。「どっちだ?」では2つとも同じ色です
+- ジャンル選択のカードには、`default` の画像がなければ先頭の4つの図形が出ます
+- クレジット一覧には載らず、`images:check` / `images:optimize` の対象にもなりません
+
 ## 文字のクイズ（画像なし）
 
 ひらがな などの文字の問題も、画像を置かずにジャンルのフォルダに `text.json` を置いて書きます。
@@ -129,6 +151,7 @@ src/assets/quiz/ひらがな/text.json
 src/assets/quiz/しんかんせん/100系.wav   → 「100系」の問題で鳴らす
 src/assets/quiz/ひらがな/あ.wav          → text.json の「あ」で鳴らす（read ではなく文字そのものの名前）
 src/assets/quiz/いろ/あか.wav            → colors.json の「あか」で鳴らす
+src/assets/quiz/かたち/まる.wav          → shapes.json の「まる」で鳴らす
 src/assets/voice/おしまい.wav            → おしまい画面で鳴らす
 src/assets/voice/はどっちだ.wav          → 「どっちだ?」で名前のあとに続けて鳴らす（ほかに せいかい / ざんねん）
 ```
@@ -213,18 +236,19 @@ src/
 │   ├─ Progress.tsx        何問目かの表示
 │   ├─ Result.tsx          おしまい画面
 │   ├─ Credits.tsx         画像クレジット一覧（保護者向け）
-│   ├─ ColorShape.tsx      色の問題の図形とカード
+│   ├─ Figure.tsx          色・かたちの問題の図形とカード
 │   ├─ Button.tsx / HomeButton.tsx / SelectButton.tsx / Shapes.tsx
 ├─ lib/
-│   ├─ loadAssets.ts       画像・colors.json・text.json の自動収集
+│   ├─ loadAssets.ts       画像・colors.json・shapes.json・text.json の自動収集
 │   ├─ modes.ts            クイズの種類
 │   ├─ dotchi.ts           「どっちだ?」の2択を作る（純粋関数）
+│   ├─ shapes.ts           かたちの問題で描ける図形
 │   ├─ colors.ts           ジャンルの色と図形の順番
 │   ├─ shuffle.ts          Fisher-Yates シャッフル（純粋関数）
 │   ├─ credits.ts          クレジットの照合と開発時の警告
 │   ├─ speak.ts            読み上げ（音声ファイル / Web Speech API、続け再生）
 │   └─ preload.ts          次の画像の先読み
 ├─ styles/global.css       デザイントークンと共通スタイル
-└─ assets/quiz/            クイズ画像・colors.json・text.json と credits.json
+└─ assets/quiz/            クイズ画像・colors.json・shapes.json・text.json と credits.json
 public/                    PWA アイコン
 ```

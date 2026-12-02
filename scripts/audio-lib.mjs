@@ -60,8 +60,9 @@ export async function listQuestions() {
       const answer = path.basename(file, path.extname(file))
       if (answer.toLowerCase() !== 'default') add(answer)
     }
-    const colors = await readJson(path.join(dir, 'colors.json'))
-    for (const key of Object.keys(colors ?? {})) add(key)
+    for (const name of ['colors.json', 'shapes.json']) {
+      for (const key of Object.keys((await readJson(path.join(dir, name))) ?? {})) add(key)
+    }
     const text = await readJson(path.join(dir, 'text.json'))
     const lang = typeof text?.lang === 'string' ? text.lang : undefined
     for (const item of Array.isArray(text?.items) ? text.items : []) {

@@ -1,5 +1,4 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import { shapeAt } from '../lib/colors'
 import { spokenLang, spokenText, type Genre } from '../lib/loadAssets'
 import { preloadImage } from '../lib/preload'
 import { shuffle } from '../lib/shuffle'
@@ -68,7 +67,7 @@ export function NanikanaQuiz({ genre, color, onHome, onSelect, onRetry }: Props)
 
       <Picture
         item={current}
-        shape={shapeAt(index)}
+        index={index}
         color={color}
         // 色ブロックは問題ごとに 右下 / 左下 と向きを入れ替える
         dir={index % 2 === 0 ? 1 : -1}

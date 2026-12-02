@@ -1,5 +1,6 @@
+import { shapeAt, shapeColor } from '../lib/colors'
 import type { Genre } from '../lib/loadAssets'
-import { ColorCover } from './ColorShape'
+import { FigureCover } from './Figure'
 import styles from './GenreSelect.module.css'
 import { HomeButton } from './HomeButton'
 import { ShapeMark } from './Shapes'
@@ -36,8 +37,12 @@ export function GenreSelect({ title, genres, onSelect, onHome }: Props) {
                     // 文字のジャンル: 先頭の文字を大きく出す
                     <span className={styles.textCover}>{genre.coverText}</span>
                   ) : (
-                    <ColorCover
-                      hexes={genre.items.flatMap((item) => (item.kind === 'color' ? [item.hex] : []))}
+                    <FigureCover
+                      figures={genre.items.flatMap((item, n) => {
+                        if (item.kind === 'color') return [{ fill: item.hex, figure: shapeAt(n) }]
+                        if (item.kind === 'shape') return [{ fill: shapeColor(n), figure: item.figure }]
+                        return []
+                      })}
                     />
                   )}
                 </span>

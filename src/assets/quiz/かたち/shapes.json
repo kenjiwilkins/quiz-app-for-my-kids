@@ -1,0 +1,14 @@
+{
+  "まる": "circle",
+  "さんかく": "triangle",
+  "ましかく": "square",
+  "ほし": "star",
+  "ハート": "heart",
+  "ながしかく": "rectangle",
+  "ひしがた": "diamond",
+  "だいけい": "trapezoid",
+  "ごかくけい": "pentagon",
+  "ろっかくけい": "hexagon",
+  "だえん": "ellipse",
+  "はんえん": "semicircle"
+}

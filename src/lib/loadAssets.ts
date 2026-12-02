@@ -1,7 +1,9 @@
+import { FIGURES, isFigureName, type FigureName } from './shapes'
+
 type ItemBase = {
   /** ジャンル名（フォルダ名） */
   genre: string
-  /** 答えの表示名（画像は拡張子を除いたファイル名、色は colors.json のキー） */
+  /** 答えの表示名（画像は拡張子を除いたファイル名、色・かたちは colors.json / shapes.json のキー） */
   answer: string
   /** 問題ごとに一意なキー（React の key などに使う） */
   id: string
@@ -25,6 +27,12 @@ export type ColorItem = ItemBase & {
   hex: string
 }
 
+/** かたちの問題（shapes.json に図形の名前で書く。画像はいらない） */
+export type ShapeItem = ItemBase & {
+  kind: 'shape'
+  figure: FigureName
+}
+
 /** 文字の問題（text.json に書く。画像はいらない）。answer の文字をそのまま大きく出す */
 export type TextItem = ItemBase & {
   kind: 'text'
@@ -34,7 +42,7 @@ export type TextItem = ItemBase & {
   lang: string | undefined
 }
 
-export type QuizItem = ImageItem | ColorItem | TextItem
+export type QuizItem = ImageItem | ColorItem | ShapeItem | TextItem
 
 // フォルダとファイルを置くだけで反映される。コードの変更は不要。
 const imageModules = import.meta.glob<string>('/src/assets/quiz/*/*.{png,jpg,jpeg,webp}', {
@@ -45,6 +53,12 @@ const imageModules = import.meta.glob<string>('/src/assets/quiz/*/*.{png,jpg,jpe
 
 // 色の問題: ジャンルフォルダの colors.json に { "答え": "#RRGGBB" } で書く
 const colorModules = import.meta.glob<Record<string, unknown>>('/src/assets/quiz/*/colors.json', {
+  eager: true,
+  import: 'default',
+})
+
+// かたちの問題: ジャンルフォルダの shapes.json に { "答え": "circle" } で書く（図形の名前は shapes.ts）
+const shapeModules = import.meta.glob<Record<string, unknown>>('/src/assets/quiz/*/shapes.json', {
   eager: true,
   import: 'default',
 })
@@ -105,6 +119,23 @@ function parseColors(path: string, colors: Record<string, unknown>): ColorItem[]
       continue
     }
     items.push({ kind: 'color', genre, answer, id: `color:${genre}/${answer}`, hex: value })
+  }
+  return items
+}
+
+function parseShapes(path: string, shapes: Record<string, unknown>): ShapeItem[] {
+  const genre = splitPath(path)?.genre
+  if (!genre) return []
+  const items: ShapeItem[] = []
+  for (const [key, value] of Object.entries(shapes)) {
+    const answer = key.normalize('NFC')
+    if (!isFigureName(value)) {
+      if (import.meta.env.DEV) {
+        console.warn(`[shapes] ${genre}/shapes.json の「${answer}」の図形が正しくありません: ${String(value)}（${FIGURES.join(' / ')} のどれかを書いてください）`)
+      }
+      continue
+    }
+    items.push({ kind: 'shape', genre, answer, id: `shape:${genre}/${answer}`, figure: value })
   }
   return items
 }
@@ -207,11 +238,14 @@ const colorItems: ColorItem[] = Object.entries(colorModules)
   .flatMap(([path, colors]) => parseColors(path, colors))
   .sort(byGenreAndAnswer)
 
+const shapeItems: ShapeItem[] = Object.entries(shapeModules).flatMap(([path, shapes]) => parseShapes(path, shapes))
+
 const textItems: TextItem[] = Object.entries(textModules).flatMap(([path, file]) => parseText(path, file))
 
-// 文字の問題は text.json に書いた順のまま（あいうえお順のカード文字などに使う）。出題時はシャッフルされる
+// かたち・文字の問題は json に書いた順のまま（カードの絵や文字に使う）。出題時はシャッフルされる
 const allItems: QuizItem[] = [
   ...[...imageItems.filter((item) => !isCover(item)), ...colorItems].sort(byGenreAndAnswer),
+  ...shapeItems,
   ...textItems,
 ].map((item) => {
   const audio = audioUrls.get(audioKey(item.genre, item.answer))
@@ -224,7 +258,7 @@ export function loadAssets(): QuizItem[] {
   return allItems
 }
 
-/** default も含めた、すべての画像を返す（クレジット用。色の問題は含まない） */
+/** default も含めた、すべての画像を返す（クレジット用。画像のない問題は含まない） */
 export function loadAllImages(): ImageItem[] {
   return imageItems
 }
@@ -233,7 +267,7 @@ export type Genre = {
   name: string
   /**
    * ジャンル選択のカードに出す画像。default があればそれ、なければ先頭の画像。
-   * 画像が1枚もない（色・文字だけの）ジャンルでは undefined で、カードには色の図形か文字を描く
+   * 画像が1枚もない（色・かたち・文字だけの）ジャンルでは undefined で、カードには図形か文字を描く
    */
   cover: ImageItem | undefined
   /** 文字のジャンルのカードに出す文字（text.json の先頭） */

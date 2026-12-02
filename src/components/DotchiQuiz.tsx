@@ -1,5 +1,4 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import { shapeAt } from '../lib/colors'
 import { makeDotchi } from '../lib/dotchi'
 import { phraseAudio, spokenLang, spokenText, type Genre, type QuizItem } from '../lib/loadAssets'
 import { preloadImage } from '../lib/preload'
@@ -126,8 +125,8 @@ export function DotchiQuiz({ genre, color, onHome, onSelect, onRetry }: Props) {
               // 問題が変わったら作り直して、フェードインさせる
               key={`${index}-${i}`}
               item={item}
-              // 形が手がかりにならないよう、2つとも同じ形にする
-              shape={shapeAt(index)}
+              // 2つに同じ番号を渡し、色の問題では形を、かたちの問題では色をそろえる（手がかりにならないように）
+              index={index}
               color={color}
               dir={i === 0 ? 1 : -1}
               className={faded ? styles.faded : undefined}

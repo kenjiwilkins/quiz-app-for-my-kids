@@ -12,7 +12,7 @@
    - 変換後にもう一度 `pnpm images:check` が通ることを確認し、ブラウザで画像が表示されることを確かめる
 2. `pnpm audio:check` — 読み上げ音声がすべて **.m4a・100KB 以内**で、ファイル名がそのジャンルの答えと一致するか確認する
    - 形式で失敗したら `pnpm audio:optimize` を実行する（WAV などを AAC の .m4a に変換して元ファイルを消す。macOS の afconvert を使う）
-   - 名前で失敗したら、ファイル名を答え（画像のファイル名・colors.json のキー・text.json の文字）に合わせる
+   - 名前で失敗したら、ファイル名を答え（画像のファイル名・colors.json / shapes.json のキー・text.json の文字）に合わせる
 3. `pnpm typecheck` と `pnpm lint`
 4. `pnpm build`
 5. `git status` で、コミットに入るファイルを確認する。ユーザーが追加した画像が WebP 化されずに混ざっていないか特に見る
@@ -25,6 +25,7 @@
 - `default.webp` はジャンルのカード画像（出題されない）
 - ユーザーは JPG/PNG のまま画像を追加することがある。そのままコミットせず、必ず `pnpm images:optimize` で変換する
 - 色の問題は画像を置かず、ジャンルフォルダの `colors.json`（`{ "答え": "#RRGGBB" }`）に書く。`colors.json` は images:check / optimize の対象外
+- かたちの問題も画像を置かず、`shapes.json`（`{ "答え": "circle" }`）に書く。図形の名前は `src/lib/shapes.ts` の `FIGURES`。これも images:check / optimize の対象外
 - 文字の問題（ひらがな など）は `text.json`（`{ "pick": 20, "items": ["あ", ...] }`）に書く。pick は1回に出す数（省略で全問）。読みを決めたい項目は `{ "text": "a", "read": "A" }`。`"lang": "en-US"` でそのジャンルを英語で読み上げる。これも images:check / optimize の対象外
 - `credits.json` のキーは拡張子つきのファイル名（`りんご.webp`）。`default` は `ジャンル/default.webp` で書く
 
