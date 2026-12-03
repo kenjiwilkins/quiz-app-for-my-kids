@@ -26,6 +26,19 @@ const ART: Record<Mode, ReactNode> = {
       <rect x="96" y="6" width="5" height="88" fill="currentColor" />
     </svg>
   ),
+  // ばらばらに置いた図形の中から、1つを丸で囲む
+  dokokana: (
+    <svg viewBox="0 0 200 100" aria-hidden="true">
+      <rect x="14" y="14" width="22" height="22" fill="var(--shape-yellow)" transform="rotate(-14 25 25)" />
+      <polygon points="58,90 72,64 86,90" fill="var(--shape-red)" />
+      <circle cx="148" cy="22" r="11" fill="var(--shape-blue)" />
+      <rect x="164" y="62" width="22" height="22" fill="var(--shape-red)" transform="rotate(18 175 73)" />
+      <polygon points="40,52 52,30 64,52" fill="var(--shape-blue)" transform="rotate(12 52 41)" />
+      <circle cx="132" cy="80" r="10" fill="var(--shape-yellow)" />
+      <circle cx="100" cy="46" r="14" fill="var(--shape-red)" />
+      <circle cx="100" cy="46" r="27" fill="none" stroke="currentColor" strokeWidth="5" />
+    </svg>
+  ),
 }
 
 /** 最初の画面。クイズの種類を選ぶ */

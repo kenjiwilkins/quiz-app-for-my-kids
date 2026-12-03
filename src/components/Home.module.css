@@ -74,7 +74,12 @@
 
 @media (orientation: landscape) {
   .list {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* 3つ並べるので、名前が はみ出さないよう文字を小さめにする */
+  .card {
+    font-size: clamp(24px, 5vw, 56px);
   }
 }
 

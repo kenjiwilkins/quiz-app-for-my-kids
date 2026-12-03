@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Credits } from './components/Credits'
+import { DokokanaQuiz } from './components/DokokanaQuiz'
 import { DotchiQuiz } from './components/DotchiQuiz'
 import { GenreSelect } from './components/GenreSelect'
 import { Home } from './components/Home'
 import { NanikanaQuiz } from './components/NanikanaQuiz'
 import { shapeColor } from './lib/colors'
 import { warnMissingCredits } from './lib/credits'
+import { canPlayDokokana } from './lib/dokokana'
 import { canPlayDotchi } from './lib/dotchi'
 import { loadAllImages, loadGenres, type Genre } from './lib/loadAssets'
 import { MODE_TITLES, type Mode } from './lib/modes'
@@ -22,6 +24,14 @@ const genres = loadGenres()
 const genresByMode: Record<Mode, Genre[]> = {
   nanikana: genres,
   dotchi: genres.filter((genre) => canPlayDotchi(genre.items)),
+  // どこかな は文字のジャンルだけ
+  dokokana: genres.filter((genre) => canPlayDokokana(genre.items)),
+}
+
+const QUIZZES = {
+  nanikana: NanikanaQuiz,
+  dotchi: DotchiQuiz,
+  dokokana: DokokanaQuiz,
 }
 
 // 開発時のみ: credits.json にない画像をコンソールで警告する（本番ビルドでは何もしない）
@@ -44,7 +54,7 @@ export default function App() {
           title={MODE_TITLES[screen.mode]}
           genres={genresByMode[screen.mode]}
           onSelect={(genre) => {
-            // どっちだ は画面が出た瞬間に問題を読み上げるので、タップのうちに準備する
+            // どっちだ・どこかな は画面が出た瞬間に問題を読み上げるので、タップのうちに準備する
             unlockAudio()
             setScreen({ name: 'quiz', mode: screen.mode, genre, round: 0 })
           }}
@@ -52,7 +62,7 @@ export default function App() {
         />
       )
     case 'quiz': {
-      const Quiz = screen.mode === 'dotchi' ? DotchiQuiz : NanikanaQuiz
+      const Quiz = QUIZZES[screen.mode]
       return (
         <Quiz
           // round を変えると作り直され、再シャッフルされる
