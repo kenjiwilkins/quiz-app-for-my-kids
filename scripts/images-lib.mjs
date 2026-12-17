@@ -40,4 +40,7 @@ export async function listGenreFiles() {
   return result.sort((a, b) => a.abs.localeCompare(b.abs))
 }
 
+/** 画像のファイル名から答えを取り出す。末尾の _数字 は同じ答えの別の画像（src/lib/loadAssets.ts と同じルール） */
+export const imageAnswer = (file) => path.basename(file, path.extname(file)).replace(/_\d+$/, '')
+
 export const rel = (abs) => path.relative(ROOT, abs)

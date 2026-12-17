@@ -3,7 +3,7 @@ import { FIGURES, isFigureName, type FigureName } from './shapes'
 type ItemBase = {
   /** ジャンル名（フォルダ名） */
   genre: string
-  /** 答えの表示名（画像は拡張子を除いたファイル名、色・かたちは colors.json / shapes.json のキー） */
+  /** 答えの表示名（画像は拡張子と末尾の _数字 を除いたファイル名、色・かたちは colors.json / shapes.json のキー） */
   answer: string
   /** 問題ごとに一意なキー（React の key などに使う） */
   id: string
@@ -97,10 +97,13 @@ function splitPath(path: string): { genre: string; fileName: string } | null {
   return fileName && genre ? { genre, fileName } : null
 }
 
+/** 画像のファイル名から答えを取り出す。末尾の _数字 は、同じ答えの別の画像（こまち_2.webp） */
+const imageAnswer = (fileName: string) => fileName.replace(/\.[^.]+$/, '').replace(/_\d+$/, '')
+
 function parseImage(path: string, src: string): ImageItem | null {
   const parsed = splitPath(path)
   if (!parsed) return null
-  const answer = parsed.fileName.replace(/\.[^.]+$/, '')
+  const answer = imageAnswer(parsed.fileName)
   return { kind: 'image', genre: parsed.genre, answer, id: src, src, fileName: parsed.fileName }
 }
 

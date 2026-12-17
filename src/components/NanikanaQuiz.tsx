@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { spokenLang, spokenText, type Genre } from '../lib/loadAssets'
 import { preloadImage } from '../lib/preload'
-import { shuffle } from '../lib/shuffle'
+import { onePerAnswer, shuffle } from '../lib/shuffle'
 import { preloadAudio, speak, stopSpeaking } from '../lib/speak'
 import { Button } from './Button'
 import styles from './NanikanaQuiz.module.css'
@@ -23,8 +23,9 @@ type Props = {
 
 export function NanikanaQuiz({ genre, color, onHome, onSelect, onRetry }: Props) {
   // マウントのたびに1回だけシャッフルする（もういっかい は key を変えて作り直す）。
+  // 同じ答えの画像が複数あるときは、その中の1枚を選ぶ。
   // pick があるジャンル（ひらがな など）は、シャッフルした先頭から pick 個だけ出す
-  const [deck] = useState(() => shuffle(genre.items).slice(0, genre.pick ?? genre.items.length))
+  const [deck] = useState(() => shuffle(onePerAnswer(genre.items)).slice(0, genre.pick ?? genre.items.length))
   const [index, setIndex] = useState(0)
   const [revealed, setRevealed] = useState(false)
 

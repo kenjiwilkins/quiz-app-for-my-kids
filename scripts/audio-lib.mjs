@@ -5,7 +5,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import { AUDIO_EXTS, DATA_FILES, QUIZ_DIR, ROOT, listGenreFiles } from './images-lib.mjs'
+import { AUDIO_EXTS, DATA_FILES, QUIZ_DIR, ROOT, imageAnswer, listGenreFiles } from './images-lib.mjs'
 
 const run = promisify(execFile)
 
@@ -57,7 +57,7 @@ export async function listQuestions() {
 
     for (const file of await fs.readdir(dir)) {
       if (file.startsWith('.') || DATA_FILES.includes(file) || file === 'credits.json' || isAudio(file)) continue
-      const answer = path.basename(file, path.extname(file))
+      const answer = imageAnswer(file)
       if (answer.toLowerCase() !== 'default') add(answer)
     }
     for (const name of ['colors.json', 'shapes.json']) {

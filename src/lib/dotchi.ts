@@ -1,5 +1,5 @@
 import type { QuizItem } from './loadAssets'
-import { shuffle } from './shuffle'
+import { onePerAnswer, shuffle } from './shuffle'
 
 /** 1回に出す数の上限 */
 const MAX_QUESTIONS = 10
@@ -29,10 +29,12 @@ export function canPlayDotchi(items: readonly QuizItem[]): boolean {
 /** 「どっちだ」の問題を作る。まちがいの選択肢は同じジャンルから、正解の位置はランダムに選ぶ */
 export function makeDotchi(items: readonly QuizItem[], random: () => number = Math.random): DotchiQuestion[] {
   const sides: number[] = []
-  return shuffle(items, random)
+  // 同じ答えは1回の中で一度しか出さない
+  const unique = onePerAnswer(items, random)
+  return shuffle(unique, random)
     .slice(0, MAX_QUESTIONS)
     .flatMap((target): DotchiQuestion[] => {
-      const others = items.filter((item) => choiceKey(item) !== choiceKey(target))
+      const others = unique.filter((item) => choiceKey(item) !== choiceKey(target))
       if (others.length === 0) return []
       const other = others[Math.floor(random() * others.length)]
 
