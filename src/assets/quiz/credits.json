@@ -154,35 +154,105 @@
     "license": "Wikipedia / Wikimedia Commons の各ファイルのライセンス",
     "sourceUrl": "https://ja.wikipedia.org/"
   },
+  "しんかんせん/100系_2.webp": {
+    "author": "DAJF",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:100_V9_Grand_Hikari_Tokyo_199701.jpg"
+  },
+  "しんかんせん/100系_3.webp": {
+    "author": "Rsa",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:X2_123-1_Hamamatsu_Works_Open_Day_20100725.jpg"
+  },
   "しんかんせん/200系.webp": {
     "author": "Wikipedia",
     "license": "Wikipedia / Wikimedia Commons の各ファイルのライセンス",
     "sourceUrl": "https://ja.wikipedia.org/"
+  },
+  "しんかんせん/200系_2.webp": {
+    "author": "Jnr bus at Japanese Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:200-f_tohoku.jpg"
+  },
+  "しんかんせん/200系_3.webp": {
+    "author": "Rsa",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:200_K47_Tanigawa_410_Omiya_20110106.jpg"
   },
   "しんかんせん/300系.webp": {
     "author": "Wikipedia",
     "license": "Wikipedia / Wikimedia Commons の各ファイルのライセンス",
     "sourceUrl": "https://ja.wikipedia.org/"
   },
+  "しんかんせん/300系_2.webp": {
+    "author": "Scfema",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:JRC_Shinkansen_Series_300_J61_sets_322-60.jpg"
+  },
+  "しんかんせん/300系_3.webp": {
+    "author": "DAJF",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:J1_Hamamatsu_20030428.jpg"
+  },
   "しんかんせん/400系つばさ.webp": {
     "author": "Wikipedia",
     "license": "Wikipedia / Wikimedia Commons の各ファイルのライセンス",
     "sourceUrl": "https://ja.wikipedia.org/"
+  },
+  "しんかんせん/400系つばさ_2.webp": {
+    "author": "DAJF",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:400_L3_Tsubasa_Yamagata_20020824.jpg"
+  },
+  "しんかんせん/400系つばさ_3.webp": {
+    "author": "DAJF",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:400_L1_Tsubasa_127_Omiya_20020622.jpg"
   },
   "しんかんせん/500系こだま.webp": {
     "author": "Wikipedia",
     "license": "Wikipedia / Wikimedia Commons の各ファイルのライセンス",
     "sourceUrl": "https://ja.wikipedia.org/"
   },
+  "しんかんせん/500系こだま_2.webp": {
+    "author": "Toshinori baba",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:500kei_himeji.jpg"
+  },
+  "しんかんせん/500系こだま_3.webp": {
+    "author": "Santetsu",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:500%E7%B3%BBV4%E7%B7%A8%E6%88%90_%E5%A7%AB%E8%B7%AF%E9%A7%85.jpg"
+  },
   "しんかんせん/700系のぞみ.webp": {
     "author": "Wikipedia",
     "license": "Wikipedia / Wikimedia Commons の各ファイルのライセンス",
     "sourceUrl": "https://ja.wikipedia.org/"
   },
+  "しんかんせん/700系のぞみ_2.webp": {
+    "author": "Scfema",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:JRC_Shinkansen_Series_700_C55_sets_724-54.jpg"
+  },
+  "しんかんせん/700系のぞみ_3.webp": {
+    "author": "spaceaero2",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:JR_Central_Shinkansen_700_C1.jpg"
+  },
   "しんかんせん/800系つばめ.webp": {
     "author": "Wikipedia",
     "license": "Wikipedia / Wikimedia Commons の各ファイルのライセンス",
     "sourceUrl": "https://ja.wikipedia.org/"
+  },
+  "しんかんせん/800系つばめ_2.webp": {
+    "author": "Kazehayashi",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:800_Series_in_Kagoshima-Chuo.jpg"
+  },
+  "しんかんせん/800系つばめ_3.webp": {
+    "author": "Rsa",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:JRK-800_U006_821-6.jpg"
   },
   "しんかんせん/default.webp": {
     "author": "いらすとや",
@@ -193,6 +263,16 @@
     "author": "Wikipedia",
     "license": "Wikipedia / Wikimedia Commons の各ファイルのライセンス",
     "sourceUrl": "https://ja.wikipedia.org/"
+  },
+  "しんかんせん/E1系Max_2.webp": {
+    "author": "Rsa",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:JReastE1_Omiya_20120918.jpg"
+  },
+  "しんかんせん/E1系Max_3.webp": {
+    "author": "Hugues Mitton (Hugovoyages)",
+    "license": "CC BY 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shinkansen_E1_Max_Toki.jpg"
   },
   "しんかんせん/E3系こまち.webp": {
     "author": "Wikipedia",
@@ -254,6 +334,16 @@
     "license": "Wikipedia / Wikimedia Commons の各ファイルのライセンス",
     "sourceUrl": "https://ja.wikipedia.org/"
   },
+  "しんかんせん/0系_2.webp": {
+    "author": "Cassiopeia sweet",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shinkansen_Type-0_Sideview.jpg"
+  },
+  "しんかんせん/0系_3.webp": {
+    "author": "spaceaero2",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:JR_West_Shinkansen_0_R27.jpg"
+  },
   "しんかんせん/とき.webp": {
     "author": "Wikipedia",
     "license": "Wikipedia / Wikimedia Commons の各ファイルのライセンス",
@@ -298,6 +388,16 @@
     "author": "Wikipedia",
     "license": "Wikipedia / Wikimedia Commons の各ファイルのライセンス",
     "sourceUrl": "https://ja.wikipedia.org/"
+  },
+  "しんかんせん/500系TYPE EVA_2.webp": {
+    "author": "Jiahwang",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:JR_West_500_TYPE_EVA_car_8_at_Himeji.JPG"
+  },
+  "しんかんせん/500系TYPE EVA_3.webp": {
+    "author": "そらみみ",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Train_of_Hakata-Minami_Line_at_Hakata-Minami_Station.jpg"
   },
   "しんかんせん/北陸新幹線かがやき.webp": {
     "author": "Wikipedia",
